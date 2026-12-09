@@ -1,0 +1,13 @@
+{
+  "name": "@repo/frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/client.js"
+  },
+  "dependencies": {
+    "@repo/contracts": "workspace:*"
+  }
+}

@@ -1,0 +1,5 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+allowBuilds:
+  pnpm: set this to true or false

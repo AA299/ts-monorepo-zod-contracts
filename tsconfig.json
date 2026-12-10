@@ -3,6 +3,7 @@
   "references": [
     { "path": "./packages/contracts" },
     { "path": "./apps/backend" },
-    { "path": "./apps/frontend" }
+    { "path": "./apps/frontend" },
+    { "path": "./apps/api" }
   ]
 }

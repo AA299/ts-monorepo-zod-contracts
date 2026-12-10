@@ -5,7 +5,9 @@ A clean, minimal learning repository demonstrating:
 - **Node 26 LTS Native ESM + TypeScript Project References** (`"module": "NodeNext"`, `composite: true`, `tsc -b`)
 - **Shared Zod Contracts** between a backend (`node:http`) and a frontend client (`fetch`), giving both **compile-time types** and **runtime validation** from a single source of truth.
 
-> **Want to learn & revise fast?** Read [STUDY_GUIDE.md](./STUDY_GUIDE.md) for a plain-English, interview-ready breakdown of every concept in this repo.
+> **Study Guides:**
+> - **Day 1 (Monorepo, pnpm, ESM, `tsconfig` refs, Shared Zod):** [STUDY_GUIDE.md](./STUDY_GUIDE.md)
+> - **Day 2 (NestJS Core, Event Loop, Async Errors, Config & `nestjs-pino`):** [DAY2_NESTJS_GUIDE.md](./DAY2_NESTJS_GUIDE.md)
 
 ---
 
@@ -17,20 +19,33 @@ A clean, minimal learning repository demonstrating:
 ├── pnpm-workspace.yaml          # Declares packages/* and apps/* as workspace packages
 ├── tsconfig.base.json           # Shared strict ESM + composite TypeScript settings
 ├── tsconfig.json                # Root solution config referencing all projects
-├── STUDY_GUIDE.md               # In-depth interview & revision guide
+├── STUDY_GUIDE.md               # Day 1 interview & revision guide
+├── DAY2_NESTJS_GUIDE.md         # Day 2 NestJS, Event Loop & logging guide
 ├── packages/
 │   └── contracts/               # @repo/contracts — shared Zod schemas & inferred types
 │       ├── package.json
 │       ├── tsconfig.json
 │       └── src/
+│           ├── health.ts
 │           ├── index.ts
 │           └── user.ts
 └── apps/
-    ├── backend/                 # @repo/backend — zero-framework Node 26 HTTP API
+    ├── api/                     # @repo/api — Day 2 NestJS API (Zod config, pino, /health)
+    │   ├── .env.example
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   └── src/
+    │       ├── app.module.ts
+    │       ├── main.ts
+    │       ├── common/          # ZodValidationPipe, ApiKeyGuard, AllExceptionsFilter
+    │       ├── config/          # Zod-validated .env schema
+    │       ├── demo/            # Lifecycle demo endpoints
+    │       └── health/          # GET /health module, controller, service
+    ├── backend/                 # @repo/backend — Day 1 zero-framework Node 26 HTTP API
     │   ├── package.json
     │   ├── tsconfig.json
     │   └── src/server.ts
-    └── frontend/                # @repo/frontend — typed fetch client validating I/O
+    └── frontend/                # @repo/frontend — Day 1 typed fetch client validating I/O
         ├── package.json
         ├── tsconfig.json
         └── src/client.ts
@@ -50,12 +65,13 @@ A clean, minimal learning repository demonstrating:
    ```bash
    pnpm build
    ```
-3. **Run the backend (Terminal 1):**
+3. **Run the Day 2 NestJS API:**
+   ```bash
+   pnpm dev:api
+   ```
+4. **Or run the Day 1 backend & frontend (in separate terminals):**
    ```bash
    pnpm dev:backend
-   ```
-4. **Run the frontend client (Terminal 2):**
-   ```bash
    pnpm dev:frontend
    ```
 

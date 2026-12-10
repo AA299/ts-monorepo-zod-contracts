@@ -8,6 +8,7 @@
   "scripts": {
     "build": "tsc -b",
     "clean": "tsc -b --clean",
+    "dev:api": "pnpm --filter @repo/api start",
     "dev:backend": "pnpm --filter @repo/backend start",
     "dev:frontend": "pnpm --filter @repo/frontend start"
   },

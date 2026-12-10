@@ -22,6 +22,7 @@ export const UserSchema = CreateUserSchema.extend({
  */
 export const ApiErrorSchema = z.object({
   error: z.string(),
+  correlationId: z.string().optional(),
   issues: z
     .array(
       z.object({
